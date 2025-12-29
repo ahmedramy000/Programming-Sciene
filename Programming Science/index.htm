@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Programming Science</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<header class="site-header">
+		<div class="brand">
+			<img src="logo.svg" alt="Programming Science" class="site-logo" style="width:40px;height:40px;border-radius:8px">
+			<h1>Programming Science</h1>
+		</div>
+
+		<div id="controls" class="controls">
+			<select id="langSelect">
+				<option value="en">English</option>
+				<option value="ar">العربية</option>
+				<option value="fr">Français</option>
+			</select>
+			<button id="chatBtn">AI Assistant</button>
+			<input id="search" type="search" placeholder="Search apps, categories, developers...">
+			<button id="cartBtn" class="cart-btn">Cart (<span id="cartCount">0</span>)</button>
+		</div>
+	</header>
+
+	<main class="layout">
+		<aside class="sidebar">
+			<h3>Collections</h3>
+			<ul id="collectionList" class="categories">
+				<li data-col="all" class="active">All</li>
+				<li data-col="apps">Apps</li>
+				<li data-col="games">Games</li>
+				<li data-col="works">My Works</li>
+				<li data-col="jobs">My Jobs</li>
+			</ul>
+
+			<h3>Categories</h3>
+			<ul id="categoryList" class="categories">
+				<li data-cat="all" class="active">All</li>
+			</ul>
+
+			<h3>Sort</h3>
+			<select id="sortSelect">
+				<option value="featured">Featured</option>
+				<option value="rating">Top Rated</option>
+				<option value="price-asc">Price: Low→High</option>
+				<option value="price-desc">Price: High→Low</option>
+			</select>
+		</aside>
+
+		<section class="content">
+			<div id="products" class="product-grid" aria-live="polite"></div>
+			<!-- Portfolio sections -->
+			<div id="works" style="margin-top:26px"></div>
+			<div id="jobs" style="margin-top:26px"></div>
+		</section>
+	</main>
+
+	<div id="authModal" class="modal" aria-hidden="true">
+		<div class="modal-content">
+			<button class="close" id="closeAuthModal">×</button>
+			<div id="authBody"></div>
+		</div>
+	</div>
+
+	<aside id="cartSidebar" class="cart-sidebar closed">
+		<div class="cart-header">
+			<h3>Your Cart</h3>
+			<button id="closeCart">Close</button>
+		</div>
+		<div id="cartItems" class="cart-items"></div>
+		<div class="cart-footer">
+			<div class="total">Total: $<span id="cartTotal">0.00</span></div>
+			<button id="checkoutBtn" class="primary">Checkout</button>
+		</div>
+	</aside>
+
+	<div id="chatModal" class="modal" aria-hidden="true">
+		<div class="modal-content">
+			<button class="close" id="closeChatModal">×</button>
+			<div id="chatBody">
+				<h2>AI Assistant</h2>
+				<div id="chatMessages"></div>
+				<input id="chatInput" placeholder="Ask me anything...">
+				<button id="sendChat">Send</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
+
